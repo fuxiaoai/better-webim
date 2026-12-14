@@ -21,9 +21,13 @@
 
 ## 安装到 Chrome
 
-1. **[下载插件 ZIP](https://github.com/fuxiaoai/better-webim/releases/download/v1.0.0/better-webim-1.0.0.zip) 并解压。** Windows 右键选「全部解压」，Mac 双击压缩包。把文件夹放进「文档」，安装后请保留。
-2. **打开扩展管理页。** 复制 `chrome://extensions/` 到电脑上 Chrome 的地址栏，按回车，打开右上角的「开发者模式」。
-3. **加载插件。** 点左上角「加载已解压的扩展程序」，选刚解压的文件夹。选对的那一层能直接看到 `manifest.json`。
+**[下载插件 ZIP](https://github.com/fuxiaoai/better-webim/releases/download/v1.0.0/better-webim-1.0.0.zip) 并解压。** Windows 右键选「全部解压」，Mac 双击压缩包。把文件夹放进「文档」，安装后请保留。
+
+1. 在电脑上打开 Chrome，把 `chrome://extensions/` 复制到地址栏，按回车。
+2. 打开右上角的 **「开发者模式」**，左上角就会出现加载按钮。
+3. 点左上角的 **「加载未打包的扩展程序」**（有些版本叫「加载已解压的扩展程序」），选择解压后能直接看到 `manifest.json` 的文件夹。
+
+![Chrome 加载插件示意图，① 打开扩展管理页，② 开启开发者模式，③ 加载未打包的扩展程序](docs/screenshots/load-extension.png)
 
 **刷新私信网页**，打开一个聊天，粘贴一张截图。看到预览就说明装好了，按 Esc 可以取消。点 Chrome 右上角的拼图，固定「网页消息助手」，就能随时改设置。
 
