@@ -1,0 +1,26 @@
+{
+  "name": "better-webim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "网页消息助手 · 小红书、B 站私信增强",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "test:browser": "node --test tests/browser.cjs",
+    "build": "python3 scripts/build.py",
+    "format": "prettier --write .",
+    "check": "prettier --check . && npm test",
+    "test:package": "python3 tests/package.py"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0",
+    "prettier": "3.9.10"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fuxiaoai/better-webim.git"
+  }
+}

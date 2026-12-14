@@ -1,0 +1,88 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>小红书私信离线测试</title>
+<style>
+  body {
+    margin: 40px;
+    font: 16px system-ui;
+  }
+  .xhs-im-msg-list {
+    height: 320px;
+  }
+  .xhs-im-bubble__media-wrapper {
+    width: 80px;
+    margin: 20px;
+  }
+  .xhs-im-input-bar-editor {
+    padding: 20px;
+    background: #eee;
+  }
+</style>
+<div id="app">
+  <div class="xhs-im-chat-window">
+    <div class="xhs-im-msg-list">
+      <div class="chat-item" data-message-id="image" data-content-type="2">
+        <div class="xhs-im-bubble__media-wrapper">
+          <img class="xhs-im-bubble__image" src="/test.png" width="80" />
+        </div>
+      </div>
+      <div class="chat-item" data-message-id="video" data-content-type="11">
+        <div class="xhs-im-bubble__media-wrapper">
+          <img class="xhs-im-bubble__video-cover" src="/test.png" width="80" />
+        </div>
+      </div>
+    </div>
+    <div class="xhs-im-input-bar-actions"></div>
+    <div class="xhs-im-input-bar-editor" contenteditable="true"></div>
+  </div>
+</div>
+<script>
+  const conv = { id: 'test', kind: 'c2c', name: '测试会话' };
+  const myUid = 'local';
+  const messages = ['image', 'video'].map((id, i) => ({
+    messageId: id,
+    contentType: i ? 11 : 2,
+    chatId: conv.id,
+    getParsedContent: () => ({
+      link: 'https://msg-img.xhscdn.com/test.png',
+      videoLink: 'https://msg-video.xhscdn.com/test.mp4',
+    }),
+  }));
+  const input = {
+    props: { conv },
+    exposed: {
+      setQuote(m) {
+        document.body.dataset.quoted = m.messageId;
+      },
+      focus() {},
+    },
+  };
+  const win = {
+    props: { conv, myUid, messages },
+    refs: { inputBarRef: { $: input } },
+    vnode: { el: document.querySelector('.xhs-im-chat-window') },
+  };
+  document.body.dataset.calls = '0';
+  document.body.dataset.uploads = '0';
+  const view = {
+    type: { __name: 'IMView' },
+    refs: { chatWindowRef: { $: win } },
+    props: {
+      currentUserId: myUid,
+      async uploadImage(file) {
+        document.body.dataset.uploads++;
+        if (window.delayed) await new Promise((resolve) => (window.finish = resolve));
+        return { link: 'fixture', assetLength: file.size };
+      },
+    },
+    vnode: { el: document.querySelector('#app') },
+    exposed: {
+      store: { activeConvId: { value: conv.id }, activeConv: { value: conv } },
+      async sendImage() {
+        document.body.dataset.calls++;
+        return { hintText: undefined };
+      },
+    },
+  };
+  document.querySelector('#app')._vnode = { children: [{ component: view }] };
+</script>

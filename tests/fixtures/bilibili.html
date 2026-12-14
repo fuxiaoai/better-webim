@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8" /><title>B 站私信离线测试</title>
+<a href="#test" class="header-entry-avatar"></a>
+<div class="_SessionItemIsActive_fixture" data-id="contact_42"></div>
+<section class="_ChatWindow_fixture">
+  <header class="_ContactName_fixture">小河</header>
+  <div class="_MessageList_fixture" style="height: 400px">
+    <div data-content-type="picture" data-msg-key="in">
+      <div class="_MsgPicture_fixture" style="width: 70px; margin-left: 10px">
+        <img src="https://message.biliimg.com/bfs/im_new/test.png@48w.webp" width="48" />
+      </div>
+    </div>
+  </div>
+  <div class="_MessageSendBox__Toolbar_fixture">
+    <button class="_MessageSendBox__ToolBtn_fixture"><i class="sic-BDC-image_line"></i></button>
+  </div>
+  <div class="msb-textarea"><div contenteditable="true" class="brt-editor"></div></div>
+</section>
+<script>
+  document.body.dataset.calls = '0';
+  document.querySelector('button').onclick = () => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/png,image/jpeg,image/gif';
+    input.addEventListener('change', () => {
+      const file = input.files[0];
+      if (file.type !== 'image/png') throw Error('Unexpected type');
+      document.body.dataset.calls = String(Number(document.body.dataset.calls) + 1);
+      const row = document.createElement('div');
+      row.className = '_Msg__Main_fixture';
+      row.innerHTML =
+        '<div data-content-type="picture" data-msg-key="out"><div class="_MsgPicture_fixture _MsgPictureIsMe_fixture"></div></div><div class="_Msg__Status_fixture"></div>';
+      document.querySelector('._MessageList_fixture').append(row);
+      setTimeout(() => row.lastElementChild.remove(), 100);
+    });
+    input.click();
+  };
+</script>

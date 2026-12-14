@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "网页消息助手",
+  "version": "1.0.0",
+  "description": "小红书、B 站私信粘贴或拖入图片，预览后发送。悬停复制、保存图片，小红书还支持视频和引用。可按站点开关或临时暂停。",
+  "minimum_chrome_version": "120",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAkRbrlYynkfznpi7RTmpr7FhlL8hsDDQZs8SMvSy8o7G+mqKSiIYYbxNm8hKor5lqxTgmPC1tPCXijs9Kc+u92cbyldkjDgravU4z7yjc+SWlo9hUMTiRWh7vQp3lytKO/VjTrRrnn/N0djV5j+gEfKjpy1IJn9tDVj/P/6nL56hvfWucpeA9eNTgapZOelMSXjhfjo017hUI1PNZ7nzRf8yDbe9pneF6CVJ0pLaWGx/oVqZjCwpis6R+A40+vxAnVBXND1utzE4koHTu9BA06U6EjuKvhM5Snh80rsQPIlTBqFUrlFz1WTbjulWyVKnoX3AeEEZ3bGiWbZ0aa/4BqwIDAQAB",
+  "permissions": ["downloads", "clipboardWrite", "storage"],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.xiaohongshu.com/*", "https://message.bilibili.com/*"],
+      "world": "MAIN",
+      "js": ["page.js"]
+    },
+    {
+      "matches": ["https://www.xiaohongshu.com/*", "https://message.bilibili.com/*"],
+      "js": ["settings.js", "media.js", "controller.js"]
+    }
+  ],
+  "action": {
+    "default_title": "网页消息助手",
+    "default_popup": "popup/index.html"
+  }
+}

@@ -1,0 +1,30 @@
+name: 检查与打包
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-cjk
+      - run: npx playwright install --with-deps chromium --no-shell
+      - run: npm run build
+      - run: npm run test:package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: better-webim
+          path: dist/*
+          if-no-files-found: error

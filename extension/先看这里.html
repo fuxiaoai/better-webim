@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>网页消息助手 · 安装与使用</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --ink: light-dark(#20232d, #fafafa);
+        --paper: light-dark(white, #212125);
+        --soft: light-dark(#f5f6f8, #303034);
+        --accent: light-dark(#d61840, #ff7595);
+      }
+      body {
+        margin: 0 auto;
+        padding: 44px 24px 64px;
+        max-width: 760px;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          16px/1.8 system-ui,
+          sans-serif;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 28px;
+        line-height: 1.4;
+      }
+      h2 {
+        margin: 36px 0 10px;
+        font-size: 21px;
+      }
+      p,
+      ol {
+        margin: 8px 0;
+      }
+      li {
+        margin: 10px 0;
+      }
+      li::marker {
+        color: var(--accent);
+        font-weight: bold;
+      }
+      a {
+        color: var(--accent);
+      }
+      code,
+      kbd {
+        font: inherit;
+        white-space: nowrap;
+        font-weight: 550;
+        background: var(--soft);
+        padding: 3px 6px;
+        border-radius: 5px;
+      }
+      aside {
+        padding: 12px 18px;
+        background: var(--soft);
+        border-radius: 14px;
+      }
+      figure {
+        margin: 20px 0;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      figure img {
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        box-shadow: 0 2px 22px #0001;
+        min-width: 0;
+      }
+      figure div {
+        flex: 1 1 270px;
+      }
+      figcaption {
+        font-size: 14px;
+        text-align: center;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      details {
+        padding: 12px 0;
+        border-top: 1px solid #8884;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img alt="" src="icons/icon48.png" width="48" height="48" />
+      <h1>网页消息助手</h1>
+    </header>
+    <p>
+      在小红书和 B 站私信里直接粘贴截图、拖入图片，或把聊天里的图片保存到电脑。使用电脑上的 Google
+      Chrome 即可，普通发图不用安装其他软件。
+    </p>
+    <h2>安装只需三步</h2>
+    <ol>
+      <li><strong>解压 ZIP。</strong>把解压出的文件夹放到「文档」，以后不要删除或移动。</li>
+      <li>
+        把 <code>chrome://extensions/</code> 复制到电脑上 Chrome
+        的地址栏，按回车。打开右上角的「开发者模式」。
+      </li>
+      <li>
+        点「加载已解压的扩展程序」，选择刚解压的文件夹。打开它应该能直接看到
+        <code>manifest.json</code>。
+      </li>
+    </ol>
+    <aside>
+      刷新私信页，打开一个聊天，粘贴截图试试。看到预览后按 Esc 就能取消。找不到图标时，点 Chrome
+      右上角的拼图，固定「网页消息助手」。
+    </aside>
+    <h2>发图、收图和暂停</h2>
+    <p>
+      <strong>发图</strong>　复制一张图片，点聊天输入框，按 <kbd>Ctrl + V</kbd>，Mac 按
+      <kbd>⌘ + V</kbd>。也可以把文件拖进聊天区。看清收件人和预览，再点「发送图片」。B
+      站自带的选图按钮可能会直接发送，想先预览请用拖入或粘贴。
+    </p>
+    <figure>
+      <div>
+        <img src="help/preview.png" alt="发给测试会话的预览，底部有取消和发送图片按钮" />
+        <figcaption>确认前可以取消</figcaption>
+      </div>
+      <div>
+        <img src="help/popup.png" alt="工具栏菜单，站点开关、保存方式、文件名格式和暂停时长" />
+        <figcaption>在工具栏调整保存方式</figcaption>
+      </div>
+    </figure>
+    <p>
+      <strong>收图</strong
+      >　鼠标移到图片上点「复制图片」，就能粘贴到别处。点「保存」后，可点「在文件夹中显示」。默认保存在
+      Chrome 下载位置里的「小红书私信」或「B站私信」。想保留动图，请选保存。
+    </p>
+    <p>
+      <strong>改文件名</strong>　点工具栏红色图标。默认按聊天对象和保存时间自动命名，例如
+      <code>小林_2026-12-14-1945.png</code>，群聊用群名。想自己决定名称和位置，选「每次询问」。
+    </p>
+    <p>
+      两种模式都可以点「文件名格式」，用下方按钮插入用户名、日期、时间、平台或类型。看好示例，点「应用格式」。后缀会自动添加，已保存的文件不会改名。
+    </p>
+    <p>
+      <strong>暂停</strong>　点红色图标，关闭某个网站，或让两个站点一起休息 15 分钟、1
+      小时。可以提前恢复。到期只恢复开关打开的站点。未发送的预览会关闭，已经交给网站的消息无法撤回。
+    </p>
+    <h2>常见问题</h2>
+    <details>
+      <summary>为什么发不了？支持哪些文件？</summary>
+      <p>
+        小红书可点输入框旁的相册按钮，一次最多 9 个。JPG、PNG、WebP、BMP、GIF 每张至多 10
+        MB。MP4、MOV、WebM 每个至多 100 MB，需要能在 Chrome 里预览。请先移除输入框里的引用。
+      </p>
+      <p>
+        B 站普通私信每次一张 JPG、PNG 或 GIF，上限 20 MB，GIF 上限 1
+        MB。网站仍可能限制账号发送。提交过程中不要切换会话，超时或失败时先看聊天记录再决定是否重发。
+      </p>
+    </details>
+    <details>
+      <summary>没看到按钮，或提示无法加载扩展程序</summary>
+      <p>
+        确认已解压、选中了含 manifest.json
+        的文件夹，并在扩展管理页允许访问对应网站。检查开关和暂停状态，再刷新私信页。头像、表情和卡片封面不会显示工具栏。公司管理的浏览器如果禁止安装，请联系管理员。
+      </p>
+    </details>
+    <details>
+      <summary>怎么使用收到的小红书视频？</summary>
+      <p>
+        点「保存」后点「在文件夹中显示」，就能把视频拖到其他应用。「复制路径」复制的是视频在电脑上的位置。
+      </p>
+    </details>
+    <details>
+      <summary>怎么更新或卸载？</summary>
+      <p>
+        用新版文件替换原目录里的内容，在扩展管理页点插件的圆形刷新箭头，再刷新私信网页。卸载时点「移除」，已下载的附件会保留。
+      </p>
+    </details>
+    <p>
+      <a href="https://github.com/fuxiaoai/better-webim">项目主页</a> ·
+      <a href="https://github.com/fuxiaoai/better-webim/blob/main/PRIVACY.md">隐私与权限</a>
+    </p>
+  </body>
+</html>
